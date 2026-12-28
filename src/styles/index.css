@@ -1,0 +1,36 @@
+@import "tailwindcss";
+/* Exact design tokens extracted from approved Figma file: Prasad-Portfolio (r1Cm4GMjUuwXZ8JfQqDx1w) */
+@theme {
+  --color-charcoal: #17191d;
+  --color-panel-dark: #1c2024;
+  --color-grid-line: #282d30;
+  --color-crosshair: #49514d;
+  --color-divider-dark: #42464a;
+  --color-outline-dark: #626662;
+  --color-ivory: #f7f5ef;
+  --color-surface: #f3f1eb;
+  --color-lime: #dde6ab;
+  --color-olive: #505d43;
+  --color-muted: #565c58;
+  --color-muted-dark: #abaea8;
+  --color-caption: #405048;
+  --color-line: #c9cbc1;
+  --color-divider: #cfd0c5;
+  --color-frame-taskflow: #dde4d0;
+  --color-frame-documind: #dce3eb;
+  --color-frame-hostel: #e7deca;
+  --color-flow-surface: #e8ece4;
+  --color-badge-dev-bg: #dde6f0;
+  --color-badge-dev-text: #354969;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+@layer base {
+  body { @apply bg-ivory text-charcoal font-sans antialiased; }
+  section[id], main[id] { scroll-margin-top: 5.75rem; }
+  :focus-visible { outline: 2px solid var(--color-olive); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-lime); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+@utility gutter { @apply mx-auto w-full max-w-[1440px] px-6 md:px-10 xl:px-22; }
