@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowUpRight, Check, Copy } from 'lucide-react'
 import { contactLinks } from '../../data/site'
 import SectionLabel from '../ui/SectionLabel'
+import Reveal from '../ui/Reveal'
 
 export default function Contact() {
   const [copiedKey, setCopiedKey] = useState(null)
@@ -21,9 +22,9 @@ export default function Contact() {
 
   return (
     <section id="contact" tabIndex={-1} aria-labelledby="contact-title" className="on-dark bg-charcoal text-ivory">
-      <div className="gutter flex flex-col gap-10 py-[58px] md:flex-row md:items-end md:gap-12 md:py-[68px] xl:gap-[65px] xl:py-[81px]">
+      <Reveal className="gutter flex flex-col gap-10 py-[58px] md:flex-row md:items-end md:gap-12 md:py-[68px] xl:gap-[65px] xl:py-[81px]">
         <div className="flex min-w-0 flex-1 flex-col items-start gap-[14px] xl:gap-[18px]">
-          <SectionLabel dark>07 / Contact</SectionLabel>
+          <SectionLabel dark>08 / Contact</SectionLabel>
           <h2
             id="contact-title"
             className="font-display text-[54px] font-medium leading-[56px] tracking-[-3.5px] text-ivory md:text-[74px] md:leading-[74px] md:tracking-[-5px] xl:text-[111px] xl:leading-[110px] xl:tracking-[-8px]"
@@ -51,7 +52,7 @@ export default function Contact() {
                   </span>
                   <span className="inline-flex min-w-0 items-center gap-1.5 text-[12px] font-semibold leading-[20px] text-[#c7cbc5] transition-colors group-hover:text-lime">
                     <span className="truncate">{display}</span>
-                    <ArrowUpRight size={14} className="shrink-0" aria-hidden="true" />
+                    <ArrowUpRight size={14} className="shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                   </span>
                 </a>
                 {isEmail && (
@@ -69,7 +70,7 @@ export default function Contact() {
             )
           })}
         </ul>
-      </div>
+      </Reveal>
       <span className="sr-only" aria-live="polite">
         {copiedKey ? 'Email address copied to clipboard.' : ''}
       </span>

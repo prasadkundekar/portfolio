@@ -183,4 +183,33 @@ export const projects = [
     ].map((l) => f(l)),
   },
 ]
+export const additionalProjects = [
+  {
+    slug: 'sportsvilla',
+    name: 'SportsVilla',
+    category: 'Full-Stack',
+    meta: 'Collaborative · Feb 2026 – Present',
+    summary:
+      'A 3-tier full-stack sports information platform with user and administrator portals, structured Mongoose schemas covering 35+ sports, 40+ RESTful API endpoints, and reactive catalog search.',
+    stack: ['React 19', 'NestJS 11', 'MongoDB'],
+  },
+  {
+    slug: 'question-paper-generator',
+    name: 'AI-Powered Question Paper Generator',
+    category: 'AI',
+    meta: 'RAG & LangGraph',
+    summary:
+      'A retrieval-augmented generation platform that creates university examination papers from uploaded academic PDFs with LangGraph workflows, ChromaDB vector retrieval, Bloom’s Taxonomy configuration, and DOCX export.',
+    stack: ['React.js', 'FastAPI', 'LangChain', 'LangGraph', 'ChromaDB', 'Groq LLM'],
+  },
+  {
+    slug: 'hotelos',
+    name: 'HotelOS',
+    category: 'Full-Stack',
+    meta: 'Enterprise desktop app',
+    summary:
+      'A multi-tier hotel management application structured around MVC with reservation management, billing, guest administration, PDF invoice generation, and reporting views.',
+    stack: ['Java', 'Swing', 'MySQL', 'JDBC', 'Maven'],
+  },
+]
 export const published = (project) => project.features.filter((x) => x.status !== 'code')

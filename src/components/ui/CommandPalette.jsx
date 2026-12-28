@@ -16,11 +16,13 @@ export default function CommandPalette({ open, onClose }) {
     const items = [
       { id: 'sec-home', group: 'Navigate', label: 'Home', hint: 'Top', action: () => navigate('/#home') },
       { id: 'sec-work', group: 'Navigate', label: 'Selected work', hint: '#work', action: () => navigate('/#work') },
+      { id: 'sec-more', group: 'Navigate', label: 'Additional builds', hint: '#more-projects', action: () => navigate('/#more-projects') },
       { id: 'sec-about', group: 'Navigate', label: 'About', hint: '#about', action: () => navigate('/#about') },
       { id: 'sec-experience', group: 'Navigate', label: 'Experience', hint: 'C-DAC', action: () => navigate('/#experience') },
       { id: 'sec-skills', group: 'Navigate', label: 'Skills', hint: 'Toolkit', action: () => navigate('/#skills') },
       { id: 'sec-education', group: 'Navigate', label: 'Education', hint: 'VIIT Pune', action: () => navigate('/#education') },
       { id: 'sec-certifications', group: 'Navigate', label: 'Certifications', hint: 'Credentials', action: () => navigate('/#certifications') },
+      { id: 'sec-achievements', group: 'Navigate', label: 'Achievements', hint: 'Copyright & paper', action: () => navigate('/#achievements') },
       { id: 'sec-contact', group: 'Navigate', label: 'Contact', hint: '#contact', action: () => navigate('/#contact') },
       ...projects.map((p) => ({
         id: `proj-${p.slug}`,
@@ -131,7 +133,7 @@ export default function CommandPalette({ open, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label={`${site.initials} Index — quick navigation`}
-        className="w-full max-w-[560px] overflow-hidden rounded-[4px] border border-divider-dark bg-charcoal text-ivory shadow-2xl"
+        className="palette-enter w-full max-w-[560px] overflow-hidden rounded-[4px] border border-divider-dark bg-charcoal text-ivory shadow-2xl"
       >
         <div className="flex items-center gap-3 border-b border-divider-dark px-4 py-3">
           <Search size={16} className="shrink-0 text-lime" aria-hidden="true" />

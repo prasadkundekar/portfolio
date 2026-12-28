@@ -36,7 +36,26 @@ export const about = {
   ],
 }
 export const education = [
-  { period: '2023–2027', degree: 'B.Tech Computer Engineering', institution: 'VIIT Pune' },
+  {
+    period: '2023–2027',
+    degree: 'B.Tech Computer Engineering',
+    institution: 'Vishwakarma Institute of Information Technology (VIIT), Pune',
+    detail: 'CGPA: 8.16 / 10',
+  },
+]
+export const achievements = [
+  {
+    type: 'Copyright Registration',
+    title: 'Hostel Finder Website Application',
+    issuer: 'Copyright Office, Government of India · Copyright Act, 1957',
+    meta: 'Certificate No. LD-20250168058 · Registered July 2025',
+  },
+  {
+    type: 'Research Publication',
+    title: 'AI-based banana ripeness detection',
+    issuer: 'Co-authored research paper · Accepted at INCIP 2026',
+    meta: 'INCIP 2026',
+  },
 ]
 export const experience = [
   {
@@ -62,10 +81,12 @@ export const certifications = [
 ]
 export const skills = {
   Languages: ['Java', 'Python', 'JavaScript', 'SQL', 'PHP'],
-  Frontend: ['React', 'Leaflet'],
-  Backend: ['Spring Boot', 'Node.js', 'Express', 'FastAPI'],
-  Databases: ['MongoDB', 'PostgreSQL', 'pgvector'],
-  Tools: ['Git', 'Docker'],
+  Frontend: ['React', 'Next.js', 'Tailwind CSS', 'HTML5', 'CSS3', 'Leaflet'],
+  Backend: ['Spring Boot', 'Node.js', 'Express', 'FastAPI', 'NestJS', 'REST APIs', 'WebSockets'],
+  Databases: ['MongoDB', 'PostgreSQL', 'pgvector', 'MySQL', 'MongoDB Atlas'],
+  'AI / ML': ['LangChain', 'LangGraph', 'RAG', 'ChromaDB', 'HuggingFace', 'Scikit-Learn'],
+  Tools: ['Git', 'GitHub', 'Docker', 'Maven', 'JDBC', 'Postman', 'AWS'],
+  'Core CS': ['DSA', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks'],
 }
 export const primarySkills = ['Java', 'Python', 'JavaScript']
 export const nav = [

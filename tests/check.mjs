@@ -16,8 +16,22 @@ const ok = (cond, name) => { cond ? pass++ : (fail++, console.log('FAIL', name))
 ok(existsSync('public/og-image.png'), 'og-image.png exists')
 ok(existsSync('public/robots.txt'), 'robots.txt exists')
 ok(existsSync('public/favicon.svg'), 'favicon.svg exists')
+ok(existsSync('public/_redirects'), '_redirects exists')
+ok(existsSync('vercel.json'), 'vercel.json exists')
 
 const routes = ['/', '/projects/taskflow', '/projects/documind', '/projects/hostelhub', '/projects/unknown', '/missing']
+
+const scrollRevealAll = async (page) => {
+  await page.evaluate(async () => {
+    const step = Math.max(300, Math.floor(window.innerHeight * 0.7))
+    for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
+      window.scrollTo({ top: y, behavior: 'instant' })
+      await new Promise((r) => setTimeout(r, 40))
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  })
+  await page.waitForTimeout(1100)
+}
 
 for (const width of [320, 390, 768, 1024, 1440, 1920]) {
   for (const path of routes) {
@@ -28,6 +42,7 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
     await page.goto(base + path)
     await page.waitForSelector('h1')
+    await scrollRevealAll(page)
     const at = `${width} ${path}`
     const title = await page.title()
     const bodyText = await page.locator('main').innerText()
@@ -57,8 +72,17 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
       ok(bodyText.includes('21 September 2026 – 20 January 2027'), `cdac dates ${at}`)
       ok(bodyText.includes('MTG, C-DAC Pune'), `cdac group ${at}`)
       ok(bodyText.includes('IP Bodh') && bodyText.includes('IPR Harness'), `cdac projects ${at}`)
+      ok(bodyText.includes('8.16 / 10'), `education cgpa ${at}`)
+      ok(bodyText.includes('LD-20250168058') && bodyText.includes('INCIP 2026'), `achievements ${at}`)
+      ok(bodyText.includes('SportsVilla') && bodyText.includes('HotelOS'), `archive projects ${at}`)
       ok((await page.locator('a[href="https://github.com/prasadkundekar/TaskFlow"][target="_blank"]').count()) === 1, `taskflow repo ${at}`)
       ok((await page.locator('a[href="https://github.com/prasadkundekar/hostel-finder"][target="_blank"]').count()) === 1, `hostelhub repo ${at}`)
+      if (width === 1440) {
+        await page.getByRole('button', { name: 'AI', exact: true }).click()
+        ok((await page.locator('#more-projects li h4').count()) === 1, 'archive AI filter')
+        await page.getByRole('button', { name: 'All', exact: true }).click()
+        ok((await page.locator('#more-projects li h4').count()) === 3, 'archive All filter')
+      }
       await page.getByRole('link', { name: 'About', exact: true }).press('Enter')
       ok(await page.waitForFunction(() => location.hash === '#about' && document.activeElement.id === 'about', null, { timeout: 3000 }).then(() => true, () => false), `anchor ${at}`)
       if (width === 1440) {
@@ -96,6 +120,7 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
     if (path === '/' && [390, 768, 1440].includes(width)) {
       await page.goto(base)
       await page.waitForSelector('h1')
+      await scrollRevealAll(page)
       await page.screenshot({ path: join(outDir, `home-${width}-full.png`), fullPage: true })
       await page.locator('#experience').scrollIntoViewIfNeeded()
       await page.locator('#experience').screenshot({ path: join(outDir, `experience-${width}.png`) })

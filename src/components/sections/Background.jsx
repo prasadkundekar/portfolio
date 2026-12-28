@@ -1,11 +1,12 @@
 import { ArrowUpRight } from 'lucide-react'
-import { certifications, education, experience, skills } from '../../data/site'
+import { achievements, certifications, education, experience, skills } from '../../data/site'
 import SectionLabel from '../ui/SectionLabel'
 import Tag from '../ui/Tag'
+import Reveal from '../ui/Reveal'
 
 function BackgroundRow({ id, label, title, compact = false, children }) {
   return (
-    <div
+    <Reveal
       id={id}
       tabIndex={id ? -1 : undefined}
       aria-labelledby={id ? `${id}-title` : undefined}
@@ -25,7 +26,7 @@ function BackgroundRow({ id, label, title, compact = false, children }) {
         </h2>
       </div>
       <div className="min-w-0 flex-1">{children}</div>
-    </div>
+    </Reveal>
   )
 }
 
@@ -174,7 +175,7 @@ export default function Background() {
           <BackgroundRow id="education" label="05 / Background" title="Education">
             <ul className="flex flex-col gap-6">
               {education.map((item) => (
-                <li key={`${item.degree}-${item.institution}`} className="flex flex-col gap-3 xl:gap-[19px]">
+                <li key={`${item.degree}-${item.institution}`} className="flex flex-col gap-2.5 xl:gap-3.5">
                   {item.period && <SectionLabel>{item.period}</SectionLabel>}
                   <h3 className="font-display text-[25px] font-medium leading-[30px] tracking-[-0.7px] text-charcoal md:text-[29px] md:leading-[34px] xl:text-[33px] xl:leading-[38px] xl:tracking-[-0.9px]">
                     {item.degree}
@@ -182,6 +183,11 @@ export default function Background() {
                   <p className="text-[16px] leading-[24px] text-muted xl:text-[17px] xl:leading-[25px]">
                     {item.institution}
                   </p>
+                  {item.detail && (
+                    <p className="inline-flex w-fit items-center rounded-[2px] border border-line bg-ivory px-2.5 py-1 font-mono text-[11px] uppercase leading-[14px] tracking-[0.5px] text-olive">
+                      {item.detail}
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
@@ -218,6 +224,35 @@ export default function Background() {
                   {cert.issuer && (
                     <p className="text-[14px] leading-[21px] text-muted xl:text-[15px] xl:leading-[22px]">
                       {cert.issuer}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </BackgroundRow>
+        )}
+
+        {achievements.length > 0 && (
+          <BackgroundRow id="achievements" label="07 / Recognition" title="Achievements" compact>
+            <ul className="flex flex-col divide-y divide-divider">
+              {achievements.map((item) => (
+                <li key={item.title} className="flex flex-col gap-1.5 py-4 first:pt-0 last:pb-0">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="inline-flex items-center rounded-[2px] bg-frame-taskflow px-2 py-[3px] font-mono text-[10px] uppercase leading-[14px] text-caption">
+                      {item.type}
+                    </span>
+                    {item.meta && (
+                      <span className="font-mono text-[11px] leading-[15px] text-olive">
+                        {item.meta}
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="font-display text-[20px] font-medium leading-[26px] tracking-[-0.4px] text-charcoal xl:text-[22px] xl:leading-[28px]">
+                    {item.title}
+                  </h3>
+                  {item.issuer && (
+                    <p className="text-[14px] leading-[21px] text-muted xl:text-[15px] xl:leading-[22px]">
+                      {item.issuer}
                     </p>
                   )}
                 </li>

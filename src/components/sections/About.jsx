@@ -1,11 +1,12 @@
 import { about } from '../../data/site'
 import SectionLabel from '../ui/SectionLabel'
+import Reveal from '../ui/Reveal'
 
 export default function About() {
   return (
     <section id="about" tabIndex={-1} aria-labelledby="about-title" className="bg-ivory text-charcoal">
       <div className="gutter flex flex-col gap-[31px] py-[55px] md:flex-row md:items-center md:gap-12 md:py-[72px] xl:gap-[97px] xl:py-[94px]">
-        <div className="flex min-w-0 flex-1 flex-col items-start gap-[13px] md:gap-[16px] xl:gap-[19px]">
+        <Reveal className="flex min-w-0 flex-1 flex-col items-start gap-[13px] md:gap-[16px] xl:gap-[19px]">
           <SectionLabel>{about.eyebrow}</SectionLabel>
           <h2
             id="about-title"
@@ -24,9 +25,11 @@ export default function About() {
               {text}
             </p>
           ))}
-        </div>
+        </Reveal>
 
-        <aside
+        <Reveal
+          as="aside"
+          delay={100}
           aria-label="Profile at a glance"
           className="flex w-full flex-col gap-[14px] md:w-[260px] md:shrink-0 md:pt-[18px] lg:w-[320px] xl:w-[360px]"
         >
@@ -41,7 +44,7 @@ export default function About() {
               </div>
             ))}
           </dl>
-        </aside>
+        </Reveal>
       </div>
     </section>
   )
