@@ -15,7 +15,7 @@ export const projects = [
     frameTone: 'taskflow',
     mockupAlt: 'Illustrative TaskFlow workspace interface mockup showing task overview and weekday activity.',
     mockup: null, // Replace with imported image or public path to use a real screenshot.
-    repo: null,
+    repo: 'https://github.com/prasadkundekar/TaskFlow',
     demo: null,
     caseStudy: true,
     stack: ['HTML', 'CSS', 'JavaScript ES modules', 'PHP', 'LocalStorage', 'Web Locks API'],
@@ -76,8 +76,45 @@ export const projects = [
     mockup: null,
     repo: null,
     demo: null,
+    caseStudy: true,
+    caseStudyLabel: 'View project brief',
     status: 'In development',
     stack: ['React', 'Spring Boot', 'FastAPI', 'PostgreSQL', 'pgvector'],
+    testing: [],
+    screenshots: [],
+    caseStudyContent: {
+      eyebrow: 'Case Study 02 / AI Document Intelligence',
+      tagline: 'Ask questions. Trace answers to sources.',
+      summary:
+        'An in-development document-intelligence platform focused on uploading material and answering questions with traceable source passages. Features and implementation details are still evolving.',
+      topics: ['AI application', 'In development'],
+      statusNote: 'This project is currently in active development. No finished benchmarks, accuracy claims, or live demo links are published.',
+      problem: {
+        label: '01 / Problem',
+        title: 'Unverifiable document answers',
+        body: 'Working across long PDFs and reference documents makes it slow to locate relevant passages. Answers without clear source references are difficult to verify in context.',
+      },
+      solution: {
+        label: '02 / Planned approach',
+        title: 'Citation-oriented retrieval',
+        body: 'DocuMind AI pairs a React interface with Spring Boot and FastAPI services backed by PostgreSQL and pgvector, designed to retrieve matching passages alongside generated answers.',
+      },
+      flow: [
+        { step: '01 / Ingest', title: 'Document upload', body: 'Accept reference documents for processing.' },
+        { step: '02 / Index', title: 'Vector storage', body: 'Store embeddings in PostgreSQL with pgvector.' },
+        { step: '03 / Retrieve', title: 'Passage search', body: 'Match relevant excerpts via FastAPI.' },
+        { step: '04 / Respond', title: 'Cited answers', body: 'Surface responses with source context in React.' },
+      ],
+      stackGroups: [
+        { label: 'Frontend', value: 'React' },
+        { label: 'Backend services', value: 'Spring Boot, FastAPI' },
+        { label: 'Database & vectors', value: 'PostgreSQL, pgvector' },
+      ],
+      screenshotSlots: [
+        { label: 'Screenshot slot 01', caption: 'Document library & viewer (add once built)' },
+        { label: 'Screenshot slot 02', caption: 'Cited Q&A workflow (add once built)' },
+      ],
+    },
     features: [],
   },
   {
@@ -93,9 +130,46 @@ export const projects = [
     frameTone: 'hostel',
     mockupAlt: 'Illustrative HostelHub interface mockup showing Pune locality search alongside a map preview.',
     mockup: null,
-    repo: null,
+    repo: 'https://github.com/prasadkundekar/hostel-finder',
     demo: null,
+    caseStudy: true,
+    caseStudyLabel: 'View overview',
     stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Leaflet'],
+    testing: [],
+    screenshots: [],
+    caseStudyContent: {
+      eyebrow: 'Case Study 03 / Location Discovery',
+      tagline: 'Compare student stays without losing map context.',
+      summary:
+        'A student accommodation discovery platform combining locality search, interactive Leaflet maps, and property comparisons in a single browsing workflow.',
+      topics: ['Web application', 'Map-based search'],
+      statusNote: 'Capabilities below reflect source-level implementation records in this portfolio. Live browser verification and deployment metrics are not claimed here.',
+      problem: {
+        label: '01 / Problem',
+        title: 'Disconnected listings and geography',
+        body: 'Searching for student accommodation across separate list and map views makes it harder to compare nearby options, distance to campus, and key property details together.',
+      },
+      solution: {
+        label: '02 / Solution',
+        title: 'Map-first discovery workflow',
+        body: 'HostelHub brings grid, split, and Leaflet map views together with locality filters, side-by-side comparison, favourites, and booking flows backed by Node.js, Express, and MongoDB.',
+      },
+      flow: [
+        { step: '01 / Search', title: 'Locality filters', body: 'Browse accommodation areas and filters.' },
+        { step: '02 / Explore', title: 'Grid, split & map', body: 'Switch views using Leaflet map previews.' },
+        { step: '03 / Compare', title: 'Shortlist & review', body: 'Compare properties and save favourites.' },
+        { step: '04 / Manage', title: 'Booking & portals', body: 'Handle bookings, owner and admin views.' },
+      ],
+      stackGroups: [
+        { label: 'Frontend & maps', value: 'React, Leaflet' },
+        { label: 'Backend API', value: 'Node.js, Express' },
+        { label: 'Database', value: 'MongoDB' },
+      ],
+      screenshotSlots: [
+        { label: 'Screenshot slot 01', caption: 'Split map & listing view (add real capture)' },
+        { label: 'Screenshot slot 02', caption: 'Comparison & booking flow (add real capture)' },
+      ],
+    },
     features: [
       'Locality search and filters',
       'Grid, split and map views',

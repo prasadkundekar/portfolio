@@ -1,7 +1,8 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Route, Routes } from 'react-router'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
+import CommandPalette from './components/ui/CommandPalette'
 import useScrollToHash from './hooks/useScrollToHash'
 import Home from './pages/Home'
 
@@ -17,7 +18,20 @@ function RouteFallback() {
 }
 
 export default function App() {
+  const [paletteOpen, setPaletteOpen] = useState(false)
   useScrollToHash()
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setPaletteOpen((open) => !open)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -26,17 +40,18 @@ export default function App() {
       >
         Skip to content
       </a>
-      <Header />
+      <Header onOpenPalette={() => setPaletteOpen(true)} />
       <main id="main" tabIndex={-1} className="flex-1">
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/projects/taskflow" element={<CaseStudy />} />
+            <Route path="/projects/:slug" element={<CaseStudy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </main>
       <Footer />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   )
 }

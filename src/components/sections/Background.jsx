@@ -37,19 +37,105 @@ export default function Background() {
       <div className="gutter py-[22px] md:py-[38px] xl:py-[58px]">
         {experience.length > 0 && (
           <BackgroundRow id="experience" label="03 / Timeline" title="Experience">
-            <ul className="flex flex-col gap-5">
+            <ul className="flex flex-col gap-6">
               {experience.map((entry) => {
-                const heading = [entry.type, entry.organisation].filter(Boolean).join(', ')
+                const heading = entry.role || entry.type
+                const meta = [entry.dates, entry.department, entry.location, entry.mode].filter(Boolean)
                 return (
-                  <li key={heading} className="flex flex-col gap-2">
-                    <h3 className="font-display text-[24px] font-medium leading-[30px] tracking-[-0.5px] text-charcoal md:text-[27px] md:leading-[33px] xl:text-[30px] xl:leading-[35px] xl:tracking-[-0.65px]">
-                      {heading}
-                    </h3>
-                    {entry.role && <p className="text-[16px] font-semibold text-charcoal">{entry.role}</p>}
-                    {entry.dates && (
-                      <p className="font-mono text-[11px] uppercase tracking-[0.8px] text-muted">{entry.dates}</p>
+                  <li key={`${heading}-${entry.organisation}`} className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <h3 className="font-display text-[26px] font-medium leading-[32px] tracking-[-0.55px] text-charcoal md:text-[28px] md:leading-[34px] xl:text-[30px] xl:leading-[35px] xl:tracking-[-0.65px]">
+                          {heading}
+                        </h3>
+                        {entry.mode && (
+                          <span className="inline-flex items-center rounded-[2px] border border-line bg-ivory px-2 py-[3px] font-mono text-[10px] uppercase leading-[14px] text-olive">
+                            {entry.mode}
+                          </span>
+                        )}
+                      </div>
+                      {entry.organisation && (
+                        <p className="text-[16px] font-semibold leading-[24px] text-charcoal xl:text-[18px] xl:leading-[26px]">
+                          {entry.organisation.includes('(C-DAC)') ? (
+                            <>
+                              {entry.organisation.replace(' (C-DAC)', '')}{' '}
+                              <span className="whitespace-nowrap">(C-DAC)</span>
+                            </>
+                          ) : (
+                            entry.organisation
+                          )}
+                        </p>
+                      )}
+                      {meta.length > 0 && (
+                        <dl className="mt-1 grid gap-x-8 gap-y-2 border-t border-divider pt-3 sm:grid-cols-2 lg:grid-cols-3">
+                          {entry.dates && (
+                            <div className="flex flex-col gap-0.5">
+                              <dt className="font-mono text-[10px] uppercase leading-[14px] tracking-[0.72px] text-olive">
+                                Duration
+                              </dt>
+                              <dd className="text-[14px] leading-[20px] text-charcoal">{entry.dates}</dd>
+                            </div>
+                          )}
+                          {entry.department && (
+                            <div className="flex flex-col gap-0.5">
+                              <dt className="font-mono text-[10px] uppercase leading-[14px] tracking-[0.72px] text-olive">
+                                Group
+                              </dt>
+                              <dd className="text-[14px] leading-[20px] text-charcoal">{entry.department}</dd>
+                            </div>
+                          )}
+                          {entry.location && (
+                            <div className="flex flex-col gap-0.5">
+                              <dt className="font-mono text-[10px] uppercase leading-[14px] tracking-[0.72px] text-olive">
+                                Location
+                              </dt>
+                              <dd className="text-[14px] leading-[20px] text-charcoal">{entry.location}</dd>
+                            </div>
+                          )}
+                        </dl>
+                      )}
+                    </div>
+
+                    {(entry.summary || entry.projects?.length > 0) && (
+                      <div className="flex flex-col gap-3 border-t border-divider pt-4">
+                        <p className="font-mono text-[10px] uppercase leading-[14px] tracking-[0.72px] text-olive">
+                          Project association
+                        </p>
+                        {entry.summary && (
+                          <p className="max-w-[60ch] text-[15px] leading-[23px] text-muted">
+                            {entry.summary}
+                          </p>
+                        )}
+                        {entry.projects?.length > 0 && (
+                          <ul className="grid gap-3 lg:grid-cols-2" aria-label="Associated internship projects">
+                            {entry.projects.map((proj) => {
+                              const isCompleted = proj.status.toLowerCase() === 'completed'
+                              return (
+                                <li
+                                  key={proj.name}
+                                  className="flex flex-wrap items-center justify-between gap-2 rounded-[3px] border border-divider bg-ivory px-4 py-3"
+                                >
+                                  <span className="font-display text-[17px] font-medium leading-[22px] tracking-[-0.3px] text-charcoal">
+                                    {proj.name}
+                                  </span>
+                                  <span
+                                    className={`inline-flex items-center rounded-[2px] px-2 py-[3px] font-mono text-[10px] uppercase leading-[14px] ${
+                                      isCompleted
+                                        ? 'bg-frame-taskflow text-caption'
+                                        : 'bg-badge-dev-bg text-badge-dev-text'
+                                    }`}
+                                  >
+                                    {proj.status}
+                                  </span>
+                                </li>
+                              )
+                            })}
+                          </ul>
+                        )}
+                      </div>
                     )}
-                    {entry.contributions.length > 0 && (
+
+                    {entry.contributions?.length > 0 && (
                       <ul className="mt-1 list-disc space-y-1.5 pl-5 text-[15px] leading-[24px] text-muted">
                         {entry.contributions.map((item) => (
                           <li key={item}>{item}</li>

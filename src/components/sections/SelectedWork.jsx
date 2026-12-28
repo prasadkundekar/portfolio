@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { projects } from '../../data/projects'
 import SectionLabel from '../ui/SectionLabel'
 import StatusBadge from '../ui/StatusBadge'
@@ -77,15 +77,28 @@ export default function SelectedWork() {
                       </li>
                     ))}
                   </ul>
-                  {project.caseStudy && (
-                    <Link
-                      to={`/projects/${project.slug}`}
-                      className="inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold leading-[18px] text-charcoal underline-offset-4 hover:underline"
-                    >
-                      Read case study
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </Link>
-                  )}
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+                    {project.caseStudy && (
+                      <Link
+                        to={`/projects/${project.slug}`}
+                        className="inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold leading-[18px] text-charcoal underline-offset-4 hover:underline"
+                      >
+                        {project.caseStudyLabel ?? 'Read case study'}
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </Link>
+                    )}
+                    {project.repo && (
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-semibold leading-[18px] text-olive underline-offset-4 hover:text-charcoal hover:underline"
+                      >
+                        GitHub
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             </div>

@@ -38,7 +38,23 @@ export const about = {
 export const education = [
   { period: '2023–2027', degree: 'B.Tech Computer Engineering', institution: 'VIIT Pune' },
 ]
-export const experience = [{ organisation: 'C-DAC', type: 'Internship', role: null, dates: null, contributions: [] }]
+export const experience = [
+  {
+    organisation: 'Centre for Development of Advanced Computing (C-DAC)',
+    department: 'MTG, C-DAC Pune',
+    type: 'Internship',
+    role: null,
+    location: 'Pune, Maharashtra, India',
+    mode: 'Remote',
+    dates: '21 September 2026 – 20 January 2027',
+    summary: 'Associated with patent intelligence and document-processing systems.',
+    projects: [
+      { name: 'IP Bodh', status: 'Completed' },
+      { name: 'IPR Harness', status: 'In progress' },
+    ],
+    contributions: [],
+  },
+]
 export const certifications = [
   { name: 'IBM Full Stack Software Developer Professional Certificate', issuer: 'Coursera', date: null, url: null },
   { name: 'CCNA: Introduction to Networks', issuer: 'Cisco', date: null, url: null },

@@ -1,9 +1,10 @@
-import { mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { preview } from 'vite'
 import { chromium } from 'playwright'
 import AxeBuilder from '@axe-core/playwright'
+
 const outDir = join(tmpdir(), 'prasad-portfolio-check')
 mkdirSync(outDir, { recursive: true })
 const server = await preview({ preview: { port: 4180 } })
@@ -11,21 +12,29 @@ const base = 'http://localhost:4180'
 const browser = await chromium.launch()
 let pass = 0, fail = 0
 const ok = (cond, name) => { cond ? pass++ : (fail++, console.log('FAIL', name)) }
+
+ok(existsSync('public/og-image.png'), 'og-image.png exists')
+ok(existsSync('public/robots.txt'), 'robots.txt exists')
+ok(existsSync('public/favicon.svg'), 'favicon.svg exists')
+
+const routes = ['/', '/projects/taskflow', '/projects/documind', '/projects/hostelhub', '/projects/unknown', '/missing']
+
 for (const width of [320, 390, 768, 1024, 1440, 1920]) {
-  for (const path of ['/', '/projects/taskflow', '/missing']) {
+  for (const path of routes) {
     const context = await browser.newContext({ viewport: { width, height: 800 } })
     const page = await context.newPage()
     const errors = []
-    page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
-    await page.goto(base + path); await page.waitForSelector('h1')
+    page.on('pageerror', (e) => errors.push(e.message))
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
+    await page.goto(base + path)
+    await page.waitForSelector('h1')
     const at = `${width} ${path}`
     const title = await page.title()
     const bodyText = await page.locator('main').innerText()
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `overflow ${at}`)
     ok(!errors.length, `console ${at} ${errors}`)
     ok(!/security|session handling|access controls|authentication|user accounts|database-backed|HostelFinder|Not listed|Not documented|Placeholder:/i.test(bodyText), `clean copy ${at}`)
-    const faviconHref = await page.locator('link[rel="icon"]').getAttribute('href')
-    ok(Boolean(faviconHref), `favicon tag ${at}`)
+    ok(Boolean(await page.locator('link[rel="icon"]').getAttribute('href')), `favicon tag ${at}`)
     const { violations } = await new AxeBuilder({ page }).analyze()
     ok(!violations.length, `axe ${at} ${violations.map((v) => v.id)}`)
     await page.keyboard.press('Tab')
@@ -36,18 +45,30 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
       await page.keyboard.press('Tab')
       if (await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none' && document.activeElement.getClientRects().length > 0)) visible++
     }
-    ok(visible === total - 1 - (await page.locator('a:not(:visible)').count()), `focus ring ${at} ${visible}/${total - 1}`)
+    ok(visible === total - 1 - (await page.locator('a:not(:visible), button:not(:visible)').count()), `focus ring ${at} ${visible}/${total - 1}`)
+
     if (path === '/') {
       ok(title.includes('Prasad Kundekar'), `home title ${at}`)
-      const hasMail = await page.locator('a[href="mailto:prasadkundekar292@gmail.com"]').count()
-      const hasGithub = await page.locator('a[href="https://github.com/prasadkundekar"][target="_blank"]').count()
-      const hasLinkedin = await page.locator('a[href="https://www.linkedin.com/in/prasad-kundekar-726999318/"][target="_blank"]').count()
-      ok(hasMail === 1, `mailto link ${at}`)
-      ok(hasGithub === 1, `github link ${at}`)
-      ok(hasLinkedin === 1, `linkedin link ${at}`)
-      ok(bodyText.includes('Internship, C-DAC'), `cdac experience ${at}`)
+      ok((await page.locator('a[href="mailto:prasadkundekar292@gmail.com"]').count()) === 1, `mailto link ${at}`)
+      ok((await page.locator('a[href="https://github.com/prasadkundekar"][target="_blank"]').count()) === 1, `github link ${at}`)
+      ok((await page.locator('a[href="https://www.linkedin.com/in/prasad-kundekar-726999318/"][target="_blank"]').count()) === 1, `linkedin link ${at}`)
+      ok((await page.getByRole('button', { name: 'Copy email address' }).count()) === 1, `copy email button ${at}`)
+      ok(bodyText.includes('Centre for Development of Advanced Computing (C-DAC)'), `cdac org ${at}`)
+      ok(bodyText.includes('21 September 2026 – 20 January 2027'), `cdac dates ${at}`)
+      ok(bodyText.includes('MTG, C-DAC Pune'), `cdac group ${at}`)
+      ok(bodyText.includes('IP Bodh') && bodyText.includes('IPR Harness'), `cdac projects ${at}`)
+      ok((await page.locator('a[href="https://github.com/prasadkundekar/TaskFlow"][target="_blank"]').count()) === 1, `taskflow repo ${at}`)
+      ok((await page.locator('a[href="https://github.com/prasadkundekar/hostel-finder"][target="_blank"]').count()) === 1, `hostelhub repo ${at}`)
       await page.getByRole('link', { name: 'About', exact: true }).press('Enter')
       ok(await page.waitForFunction(() => location.hash === '#about' && document.activeElement.id === 'about', null, { timeout: 3000 }).then(() => true, () => false), `anchor ${at}`)
+      if (width === 1440) {
+        await page.keyboard.press('Control+k')
+        ok(await page.getByRole('dialog').isVisible(), 'command palette opens')
+        await page.getByLabel('Search portfolio commands').fill('DocuMind')
+        ok((await page.getByRole('option', { name: /DocuMind AI/ }).count()) === 1, 'command palette filters')
+        await page.keyboard.press('Escape')
+        ok((await page.getByRole('dialog').count()) === 0, 'command palette closes')
+      }
     }
     if (path === '/projects/taskflow') {
       ok(title.includes('TaskFlow'), `case title ${at}`)
@@ -61,27 +82,35 @@ for (const width of [320, 390, 768, 1024, 1440, 1920]) {
       await page.waitForURL('**/#work')
       ok(await page.waitForFunction(() => document.activeElement.id === 'work', null, { timeout: 3000 }).then(() => true, () => false), `back link ${at}`)
     }
-    if (path === '/missing') {
+    if (path === '/projects/documind') {
+      ok(title.includes('DocuMind AI'), `documind title ${at}`)
+      ok(/in development/i.test(bodyText) && bodyText.includes('pgvector'), `documind content ${at}`)
+    }
+    if (path === '/projects/hostelhub') {
+      ok(title.includes('HostelHub'), `hostelhub title ${at}`)
+      ok(bodyText.includes('Leaflet') && bodyText.includes('MongoDB'), `hostelhub content ${at}`)
+    }
+    if (path === '/missing' || path === '/projects/unknown') {
       ok(title.includes('Page Not Found'), `404 title ${at}`)
     }
-    if (path === '/' && [320, 390, 768, 1440].includes(width)) {
+    if (path === '/' && [390, 768, 1440].includes(width)) {
       await page.goto(base)
       await page.waitForSelector('h1')
-      await page.screenshot({ path: join(outDir, `home-${width}.png`) })
       await page.screenshot({ path: join(outDir, `home-${width}-full.png`), fullPage: true })
+      await page.locator('#experience').scrollIntoViewIfNeeded()
+      await page.locator('#experience').screenshot({ path: join(outDir, `experience-${width}.png`) })
     }
-    if (path === '/projects/taskflow' && [320, 390, 768, 1440].includes(width)) {
-      await page.goto(base + path)
-      await page.waitForSelector('h1')
-      await page.screenshot({ path: join(outDir, `taskflow-${width}-full.png`), fullPage: true })
+    if (path === '/projects/documind' && width === 1440) {
+      await page.screenshot({ path: join(outDir, 'documind-1440-full.png'), fullPage: true })
     }
-    if (path === '/missing' && [390, 1440].includes(width)) {
-      await page.goto(base + path)
-      await page.waitForSelector('h1')
-      await page.screenshot({ path: join(outDir, `notfound-${width}.png`) })
+    if (path === '/projects/hostelhub' && width === 1440) {
+      await page.screenshot({ path: join(outDir, 'hostelhub-1440-full.png'), fullPage: true })
     }
     await context.close()
   }
 }
+
 console.log(`${pass} passed, ${fail} failed`)
-await browser.close(); server.httpServer.close(); process.exit(fail ? 1 : 0)
+await browser.close()
+server.httpServer.close()
+process.exit(fail ? 1 : 0)
